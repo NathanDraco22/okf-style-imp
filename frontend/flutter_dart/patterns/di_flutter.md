@@ -120,9 +120,11 @@ eventos del `ReactiveRepository` y duplica estado.
 
 ## 3. Cubits locales
 
-Los cubits no globales viven en `lib/src/cubits/{feature}/`, en carpetas
-plurales (`products/`, `orders/`), con `read_*` y `write_*` separados. No hay
-`modules/{feature}/cubit/`.
+Los cubits de entidad/dominio (`Read*`/`Write*`) viven en
+`packages/{app}_business/lib/src/domain_blocs/{feature}/` (generados con ONION
+CLI) y los cubits no globales específicos de UI/plataforma viven en
+`lib/src/cubits/{feature}/`, en carpetas plurales (`products/`, `orders/`). No
+hay `modules/{feature}/cubit/`.
 
 ### Pantalla
 

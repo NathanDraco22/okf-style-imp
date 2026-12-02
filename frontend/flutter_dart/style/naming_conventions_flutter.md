@@ -74,8 +74,9 @@ class ClientSelectorCard extends StatelessWidget { ... }
 
 | Carpeta | Contenido |
 |---------|-----------|
+| `packages/{app}_business/lib/src/domain_blocs/{feature}/` | Cubits/Blocs de dominio y entidad (`Read*`/`Write*`), generados con ONION CLI |
 | `lib/cubits/{feature}/` | Cubits **globales** de la app (GetIt) |
-| `lib/src/cubits/{feature}/` | Cubits **no globales** (provider), en carpetas plurales |
+| `lib/src/cubits/{feature}/` | Cubits **no globales** específicos de UI/plataforma de la app (provider), en carpetas plurales |
 | `modules/{feature}/view/{feature}_screen.dart` | Entry point del módulo (crea el ViewController, MultiBlocProvider) |
 | `modules/{feature}/{feature}_mediator.dart` | InheritedWidget mudo compartido entre variantes |
 | `modules/{feature}/view_controller.dart` | ChangeNotifier (estado local de la pantalla) |

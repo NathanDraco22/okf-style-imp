@@ -34,9 +34,8 @@ lib/
 │   │   ├── app_config_manager.dart
 │   │   └── access_manager.dart
 │   │
-│   ├── cubits/                       # Cubits NO globales (provider)
-│   │   ├── products/                 # read_products, write_products
-│   │   └── orders/                   # read_orders, write_orders
+│   ├── cubits/                       # Cubits NO globales específicos de UI/plataforma (provider)
+│   │   └── ...
 │   │
 │   ├── modules/                      # Módulos de funcionalidad
 │   │   └── {feature}/
@@ -81,7 +80,7 @@ lib/
 
 ```text
 packages/{app}_business/
-├── pubspec.yaml                      # Pure Dart (sin Flutter)
+├── pubspec.yaml                      # Pure Dart (sin Flutter; incluye bloc)
 └── lib/
     ├── {app}_business.dart           # Barrel file
     ├── {app}_client.dart             # Singleton config holder
@@ -101,6 +100,13 @@ packages/{app}_business/
         │   │   └── items_repository.dart
         │   ├── responses/            # ListResponse<T>, etc.
         │   └── query_params/         # Filtros tipados
+        ├── domain_blocs/             # Cubits/Blocs de dominio/entidad (generados con ONION CLI)
+        │   ├── domain_blocs.dart     # Barrel
+        │   └── items/
+        │       ├── read_items_cubit.dart
+        │       ├── read_items_state.dart
+        │       ├── write_items_cubit.dart
+        │       └── write_items_state.dart
         ├── services/                 # Infraestructura
         │   ├── http_service.dart     # Mixin
         │   ├── hive_service.dart     # Mixin
@@ -118,10 +124,10 @@ packages/{app}_business/
 
 | Alcance | Ubicación | Mecanismo | Consumo |
 |---|---|---|---|
-| Global | `lib/cubits/{feature}/` | GetIt, creado en `app_dependencies.dart` | `bloc: getIt<T>()`, `getIt<T>()` |
-| No global (pantalla) | `lib/src/cubits/{feature}/` | `MultiBlocProvider` en la screen | `context.watch/read` |
-| No global (compartido) | `lib/src/cubits/{feature}/` | Provider en el ancestro común | `context.watch/read` |
-| Diálogo | `lib/src/cubits/{feature}/` | `BlocProvider.value` o creación en `showXxx` | `context.watch/read` |
+| Dominio / Entidad (`Read*`/`Write*`) | `packages/{app}_business/lib/src/domain_blocs/{feature}/` | Generado con ONION CLI (`onion dart-cubit --output-dir lib/src/domain_blocs`); provisto en la screen o `AppDependencies` | `context.watch/read` (o `bloc: getIt<T>()` si es global) |
+| Global de app | `lib/cubits/{feature}/` | GetIt, creado en `app_dependencies.dart` | `bloc: getIt<T>()`, `getIt<T>()` |
+| No global de UI/plataforma | `lib/src/cubits/{feature}/` | `MultiBlocProvider` en la screen o ancestro común | `context.watch/read` |
+| Diálogo | `domain_blocs/` o `lib/src/cubits/{feature}/` | `BlocProvider.value` o creación en `showXxx` | `context.watch/read` |
 | Estado efímero | `modules/{feature}/view_controller.dart` | `ChangeNotifier` + Mediator | `Mediator.of(context)` |
 
 Detalle en [Alcance y Ciclo de Vida de Cubits](../patterns/cubit_scopes.md).
@@ -143,12 +149,16 @@ Detalle en [Diseño Responsive](../patterns/responsive_design.md).
   (`onion dart`, `onion dart-cubit`, `onion flutter-module`, `onion barrel`,
   ...), nunca manualmente. Ver
   [Comandos Onion CLI Flutter](../patterns/cli_commands_flutter.md).
-- Los DataSources, Repositorios y Models van en el **business package**
-  (pure Dart).
-- Las Screens, Cubits y Widgets van en `lib/` del app (Flutter).
-- **Cubits globales** en `lib/cubits/{feature}/` + GetIt; **todos los no
-  globales** en `lib/src/cubits/{feature}/` con provider, en carpetas plurales
-  (`products/`, `orders/`). No existe `modules/{feature}/cubit/`.
+- Los DataSources, Repositorios, Models y **Domain Blocs** (`domain_blocs/`)
+  van en el **business package** (pure Dart; solo `bloc`, nunca `flutter_bloc`).
+- Las Screens, Widgets y los Cubits propios de la app (`lib/cubits/`,
+  `lib/src/cubits/`) van en `lib/` del app (Flutter).
+- **Cubits/Blocs de dominio/entidad** (`Read*`/`Write*`) en
+  `packages/{app}_business/lib/src/domain_blocs/{feature}/`, generados con
+  `onion dart-cubit` + `onion barrel`.
+- **Cubits globales de app** en `lib/cubits/{feature}/` + GetIt; **cubits no
+  globales de UI/plataforma** en `lib/src/cubits/{feature}/` con provider, en
+  carpetas plurales. No existe `modules/{feature}/cubit/`.
 - La **screen** (`modules/{feature}/view/{feature}_screen.dart`) es el único
   lugar que instancia los cubits no globales.
 - El **ViewController** (`modules/{feature}/view_controller.dart`) maneja el
@@ -161,7 +171,7 @@ Detalle en [Diseño Responsive](../patterns/responsive_design.md).
   (`{feature}_mediator.dart`); solo se duplica por variante cuando una necesita
   exponer más datos que el ViewController.
 - Las secciones desktop usan `part files` para acceder a miembros privados.
-- Los barrel files (`data_sources.dart`, `repositories.dart`, `models.dart`)
-  son generados por el CLI.
+- Los barrel files (`data_sources.dart`, `repositories.dart`, `models.dart`,
+  `domain_blocs.dart`) son generados por el CLI (`onion barrel`).
 - El estado no se duplica entre variantes: mismos cubits, mismo controller,
   mismo repositorio.

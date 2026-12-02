@@ -10,7 +10,8 @@ tags: [flutter, screen, estructura, patron, ui]
 Cada pantalla sigue la misma estructura de 3 partes y vive en un archivo
 `{feature}_screen.dart` dentro de `modules/{feature}/view/`.
 
-> Esta estructura aplica a cubits **no globales** (`lib/src/cubits/{feature}/`).
+> Esta estructura aplica a cubits **no globales** (tanto `domain_blocs/{feature}/`
+> en el business package como `lib/src/cubits/{feature}/` en la app).
 > Los cubits **globales** no se crean aquí: viven en `lib/cubits/`, se
 > registran en GetIt y se consumen con `bloc: getIt<T>()`. Ver
 > [Alcance y Ciclo de Vida de Cubits](cubit_scopes.md).

@@ -24,7 +24,7 @@ Screen (UI)
 | Capa | Ubicación | Responsabilidad |
 |------|-----------|-----------------|
 | **Screen** | `lib/src/modules/{feature}/` | Widgets UI, BlocBuilder, BlocListener |
-| **Cubit** | `lib/cubits/{feature}/` (globales, GetIt) o `lib/src/cubits/{feature}/` (no globales, provider; carpetas plurales) | Estado de la UI, llama al Repository |
+| **Cubit / Domain Bloc** | `packages/*/lib/src/domain_blocs/{feature}/` (entidad/dominio, generados con ONION CLI) o `lib/cubits/{feature}/` / `lib/src/cubits/{feature}/` (globales o específicos de UI/plataforma en la app) | Estado de flujo/UI, llama al Repository |
 | **Repository** | `packages/*/domain/repositories/` | Lógica de negocio, convierte modelos |
 | **DataSource** | `packages/*/data/` | Cliente HTTP con `HttpService` mixin, singletons |
 | **Service** | `packages/*/services/` | HTTP raw, Hive, manejo de excepciones |

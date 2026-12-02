@@ -44,10 +44,11 @@ feature/
 └── actions/                     # Flujos UI (payment, completion, ...)
 ```
 
-**Jerarquía de cubits:** `lib/cubits/{feature}/` para cubits **globales**
-(GetIt) y `lib/src/cubits/{feature}/` para **todos los no globales**
-(provider, carpetas plurales: `products/`, `orders/`). No hay
-`modules/{feature}/cubit/`. Ver
+**Jerarquía de cubits:** `packages/{app}_business/lib/src/domain_blocs/{feature}/`
+para cubits de entidad/dominio (`Read*`/`Write*`, generados con ONION CLI),
+`lib/cubits/{feature}/` para cubits **globales** de app (GetIt) y
+`lib/src/cubits/{feature}/` para no globales específicos de UI/plataforma
+(provider, carpetas plurales). No hay `modules/{feature}/cubit/`. Ver
 [Alcance y Ciclo de Vida de Cubits](cubit_scopes.md) y
 [Estructura del Proyecto Flutter](../style/project_structure_flutter.md).
 
@@ -222,8 +223,8 @@ editor inline, carrusel con pasos) puede tener su propio ViewController:
 - Si la pantalla o varias secciones necesitan ese estado, se **eleva** al VC
   de la screen y se comparte por Mediator.
 - El componente **no crea cubits**: los recibe por `context` o callbacks. Los
-  cubits no globales viven en `lib/src/cubits/{feature}/` y los instancia la
-  screen.
+  cubits no globales viven en `domain_blocs/{feature}/` (entidad/dominio) o
+  `lib/src/cubits/{feature}/` (UI/plataforma) y los instancia la screen.
 - El VC nunca se inyecta a un cubit.
 
 ## Reglas
@@ -248,5 +249,5 @@ editor inline, carrusel con pasos) puede tener su propio ViewController:
 - [ReactiveRepository Mixin](reactive_repository.md) — cómo el ReadCubit sincroniza la lista tras persistir, sin refetch
 - [Segmentación de Vistas UI](view_segmentation.md) — fuente de verdad única por pantalla
 - [Diseño Responsive](responsive_design.md) — VC compartido entre `mobile/`, `tablet/` y `desktop/`
-- [Alcance y Ciclo de Vida de Cubits](cubit_scopes.md) — globales en GetIt; no globales en `src/cubits/`
+- [Alcance y Ciclo de Vida de Cubits](cubit_scopes.md) — `domain_blocs` en business package; globales en GetIt; no globales de UI en `src/cubits/`
 - [Inyección de Dependencias](di_flutter.md) — acceso a servicios globales desde el VC
