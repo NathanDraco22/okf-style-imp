@@ -57,13 +57,17 @@ Según la tecnología involucrada, leer **obligatoriamente** la sección corresp
 1. [Estilo FastAPI](backend/python_fastapi/style/INDEX.md) — convenciones de código
 2. [Patrones FastAPI](backend/python_fastapi/patterns/INDEX.md) — patrones de diseño
 3. [Policy Object Backend](backend/python_fastapi/patterns/policy_object.md) — decisiones de negocio y validaciones puras
-4. [CLI Backend](backend/python_fastapi/patterns/cli_commands.md) — comandos `onion` para backend
+4. [Contrato de Errores](backend/python_fastapi/patterns/error_contract.md) — `detail`/`code`/`reason` y códigos estables
+5. [Multi-tenant DB per tenant](backend/python_fastapi/patterns/multi_tenant_db_per_tenant.md) — ContextVar, `X-Servin`, resolución de DB y colecciones por tenant
+6. [Activación de un Servin](backend/python_fastapi/patterns/servin_activation.md) — tokens EdDSA, CoreSettings, provisioning y `servin-status`
+7. [CLI Backend](backend/python_fastapi/patterns/cli_commands.md) — comandos `onion` para backend
 
 #### Frontend (Flutter/Dart)
 1. [Estilo Flutter](frontend/flutter_dart/style/INDEX.md) — convenciones de código
 2. [Patrones Flutter](frontend/flutter_dart/patterns/INDEX.md) — patrones de diseño
 3. [Policy Object Frontend](frontend/flutter_dart/patterns/policy_object.md) — decisiones de negocio y validaciones puras
-4. [CLI Flutter](frontend/flutter_dart/patterns/cli_commands_flutter.md) — comandos `onion` para frontend
+4. [Mapeo de Errores a Mensajes](frontend/flutter_dart/patterns/error_message_mapping.md) — `ApiError` + `ErrorMessageMixin`
+5. [CLI Flutter](frontend/flutter_dart/patterns/cli_commands_flutter.md) — comandos `onion` para frontend
 
 ## Convenciones del bundle
 

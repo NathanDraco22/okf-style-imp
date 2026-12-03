@@ -1,5 +1,43 @@
 # Bitácora de cambios
 
+## 2026-12-03 — Multi-tenant (DB por tenant) y activación de Servin
+
+- **Nuevo patrón backend (`multi_tenant_db_per_tenant.md`):**
+  - El header `X-Servin` (alias `X-Tenant-Nickname`) identifica el tenant y su
+    valor **es** el nombre de la base de datos; no hay base de control.
+  - Contexto por request con `ContextVar`, validación de slug y denylist,
+    resolución `explícito -> contexto -> entorno` y prohibición de fallback
+    silencioso en HTTP.
+  - `BaseMongoCollection` con `__init_subclass__`, `_instances` por subclase,
+    `_collection` como `@property` y `get_instance(nickname)` por DB.
+  - `create_tenant_indexes(nickname)` en paralelo e inclusión de CoreSettings y
+    AppSettings.
+  - Aislamiento, tests sin MongoDB real y anti-patrones (colección cacheada,
+    singleton contaminado, header sin validar).
+- **Nuevo patrón backend (`servin_activation.md`):**
+  - Ciclo crear/activar/actualizar/desactivar y contrato `POST`/`PATCH` de
+    `/api/v1/core-settings` con `Authorization` (id_token) y `X-Servin`.
+  - Diferencia entre `id_token` (`sub`, `origin`, `exp` obligatorio) y
+    `content_token` (configuración firmada sin `exp`); verificación EdDSA con
+    la pública compartida.
+  - `CoreSettings` por tenant con upsert, `servinId` y `provisionedAt`;
+    provisioning síncrono idempotente (índices, admin inicial, AppSettings).
+  - `isActive` informativo, `servin-status`, seguridad, cambios requeridos en el
+    Service Manager y testing con pares Ed25519 efímeros.
+- **Actualizados:** `collection_crud.md` (advertencia single-tenant),
+  `style/project_structure.md`, `frontend/flutter_dart/patterns/data_source_pattern.md`
+  (`X-Servin` genérico), `patterns/INDEX.md`, `AGENTS.md`, `README.md` (21 → 23
+  patrones backend) y el `README.md` de `onion-auth` (aclaración de los dos
+  tokens).
+
+## 2026-12-03 — Contrato de errores y mapeo de mensajes en cliente
+
+- **Nuevo patrón backend (`error_contract.md`):** los errores de dominio responden `{detail, code, reason}`. `code` es el identificador estable (`UPPER_SNAKE_CASE`), `reason` el texto humano y `detail` se conserva como `"CODE: reason"` por compatibilidad.
+- **HTTPException:** los 401/403 de auth también emiten `code` (`UNAUTHORIZED`/`FORBIDDEN`); el resto usa `HTTP_ERROR`. El cliente no necesita el status para mapear.
+- **Nuevo patrón frontend (`error_message_mapping.md`):** `ApiError` normaliza `code`/`reason`/`detail` (sin status) y `ErrorMessageMixin` resuelve `defaultErrorMessages[code] → reason → detail → mensaje genérico`.
+- **Implementación de referencia:** `backend/app/register_exception_handlers.py`, `packages/dart/appointment_business/lib/src/core/errors/` y los estados `Read*Error`/`Write*Error`.
+- **Actualizados:** `README.md`, `AGENTS.md` de OKF, ambos `patterns/INDEX.md` y `AGENTS.md` raíz del proyecto.
+
 ## 2026-11-27 — Ubicación obligatoria de policies en frontend y backend
 
 - **Regla documentada:** toda policy vive en `core/policies/<dominio>/` del paquete de negocio, con subcarpeta por dominio; no se permiten policies fuera de esa carpeta.

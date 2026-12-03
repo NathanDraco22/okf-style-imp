@@ -74,9 +74,9 @@ Para proyectos grandes, la lógica de negocio vive en un paquete aparte:
 
 ```
 packages/
-└── kardex-business/
+└── <product>-business/
     ├── pyproject.toml
-    └── src/kardex/
+    └── src/<product>/
         ├── repos/v{version}/       # Data access
         ├── services/                # MongoDB + collections
         ├── core/                    # Lógica de negocio
@@ -86,4 +86,8 @@ packages/
 ## Reglas
 
 - **Regla #1 — Onion CLI:** todo el scaffolding se genera con `onion` (`onion project`, `onion crud`, `onion crud-mongo`, `onion repo`, `onion repo-mongo`, `onion router`), nunca manualmente. Ver [Comandos Onion CLI](../patterns/cli_commands.md)
+- **Multi-tenant:** si el producto usa una base de datos por tenant, el contexto
+  (`ContextVar`), la resolución de DB y `BaseMongoCollection` siguen el patrón
+  [Multi-tenant DB per tenant](../patterns/multi_tenant_db_per_tenant.md). El
+  tenant se identifica con `X-Servin` y su valor es el nombre de la DB.
 - `onion project fastapi-init` clona el template canónico de GitHub (proyecto completo: pyproject, Dockerfile, uv.lock); cada entidad nueva se agrega con `onion crud`/`crud-mongo`, que registra la capa completa y actualiza el router maestro

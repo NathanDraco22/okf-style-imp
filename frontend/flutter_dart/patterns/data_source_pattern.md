@@ -73,20 +73,35 @@ class ItemDataSource with HttpService {
 ```dart
 class HttpTools {
   static Uri generateUri(String path, {int version = 1, Map<String, String>? queryParameters}) {
-    final baseUrl = KardexClient.instance.config.baseUrl;
+    final baseUrl = AppClient.instance.config.baseUrl;
     return Uri.parse('$baseUrl/api/v$version$path').replace(queryParameters: queryParameters);
   }
 
   static Map<String, String> generateAuthHeaders() {
+    final tenant = AppClient.instance.tenant;
+    final token = AppClient.instance.accessToken;
+
     return {
-      'Authorization': 'Bearer ${KardexClient.instance.token}',
       'Content-Type': 'application/json',
-      // Custom headers para multi-tenant
-      'X-Servin': KardexClient.instance.servin,
+      if (tenant.isNotEmpty) 'X-Servin': tenant,
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
     };
   }
 }
 ```
+
+## Multi-tenant
+
+El tenant viaja en `X-Servin` y su valor es el nombre de la base de datos del
+tenant. La configuración expone `tenant` y `HttpTools.generateAuthHeaders` lo
+agrega cuando no está vacío; todos los datasources que usan ese helper quedan
+tenant-aware sin cambios propios.
+
+La activación del Servin (alta, actualización y estado de licencia) la realiza
+un **Service Manager externo** con tokens EdDSA; el cliente de negocio no
+implementa ese flujo. Ver
+[Servin Activation](../../../backend/python_fastapi/patterns/servin_activation.md)
+y [Multi-tenant DB per tenant](../../../backend/python_fastapi/patterns/multi_tenant_db_per_tenant.md).
 
 ## Reglas
 

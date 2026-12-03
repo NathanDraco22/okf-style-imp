@@ -33,6 +33,10 @@ Patrones de diseño y técnicas usados en Flutter y Dart.
 - [Estados de Escritura](cubit_states_write.md) — Initial → Writing → Created/Updated/Deleted → Error
 - [Paginación Infinita y Búsqueda](pagination_infinite_scroll.md) — Scroll infinito + Searching que conserva datos
 
+## Errores
+
+- [Mapeo de Errores a Mensajes](error_message_mapping.md) — `ApiError` + `ErrorMessageMixin`; mapa `code → mensaje`, sin status code ni `detail` crudo
+
 ## Capa de datos
 
 - [DataSource Pattern](data_source_pattern.md) — Singleton + HttpService mixin

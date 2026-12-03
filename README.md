@@ -33,7 +33,7 @@ okf-style-imp/
 │       │   ├── INDEX.md
 │       │   ├── naming_conventions_flutter.md  # Naming camelCase, PascalCase, archivos
 │       │   └── project_structure_flutter.md   # Árbol estándar de carpetas lib/src/
-│       └── patterns/                 # Catálogo de 27 patrones de diseño
+│       └── patterns/                 # Catálogo de 28 patrones de diseño
 │           ├── INDEX.md              # Índice temático de patrones Flutter
 │           ├── flutter_onion_flow.md # Flujo Screen → Cubit → Repo → DataSource → API
 │           ├── read_write_cubits.md  # Separación estricta ReadCubit vs WriteCubit
@@ -56,6 +56,7 @@ okf-style-imp/
 │           ├── di_flutter.md         # Inyección de dependencias (RepositoryProvider / BlocProvider / GetIt)
 │           ├── mediator_pattern.md   # Formularios complejos con InheritedWidget
 │           ├── exception_handling_flutter.md # Excepciones selladas de red y negocio
+│           ├── error_message_mapping.md # ApiError + ErrorMessageMixin: code → mensaje
 │           ├── action_flow_functions.md # Acciones compuestas como top-level functions
 │           ├── flutter_models.md     # Base / Create / Update / InDb con JSON
 │           ├── list_response_flutter.md # DTO de listas con conteo
@@ -71,7 +72,7 @@ okf-style-imp/
         │   ├── INDEX.md
         │   ├── naming_conventions.md # snake_case, PascalCase, convenciones REST
         │   └── project_structure.md  # Árbol de carpetas app/ (routers, controllers, etc.)
-        └── patterns/                 # Catálogo de 20 patrones de diseño
+        └── patterns/                 # Catálogo de 23 patrones de diseño
             ├── INDEX.md              # Índice temático de patrones FastAPI
             ├── onion_flow.md         # Flujo Router → Controller → Repo → DataSource → Collection → DB
             ├── pipeline_steps.md     # Procesos multi-paso con contexto, steps y transacción
@@ -81,6 +82,8 @@ okf-style-imp/
             ├── repository_crud.md    # Reglas de negocio y orquestación
             ├── datasource_layer.md   # Conversión dict-to-dict
             ├── collection_crud.md    # CRUD sobre MongoDB con AsyncMongoClient
+            ├── multi_tenant_db_per_tenant.md # ContextVar, X-Servin y una DB por tenant
+            ├── servin_activation.md  # Activación EdDSA por un Service Manager externo
             ├── model_pattern.md      # Pydantic Base / Create / Update / InDb
             ├── list_response.md      # Response genérico count / data
             ├── soft_delete.md        # isDeleted universal y filtros de lectura
@@ -91,6 +94,7 @@ okf-style-imp/
             ├── singleton.md          # get_instance() en DataSources y Collections
             ├── di_wiring.md          # DI manual por constructor
             ├── exception_handling.md # Jerarquía sellada de excepciones y handler global
+            ├── error_contract.md     # detail/code/reason y códigos estables para clientes
             ├── versioning.md         # Versionado v1/v2 estructurado
             └── cli_commands.md       # Referencia de comandos `onion` para backend
 ```

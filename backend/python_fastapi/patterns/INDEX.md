@@ -19,6 +19,10 @@ Patrones de diseño y técnicas usados en proyectos FastAPI con arquitectura Oni
 
 - [Policy Object](policy_object.md) — Decisiones y validaciones puras en `core/policies/` con retornos tipados (`bool`, `Enum`, `T | None`, objeto compuesto o `PolicyDecision`)
 
+## Errores
+
+- [Contrato de Errores de Dominio](error_contract.md) — `detail`/`code`/`reason` y códigos estables para clientes, sin mapeo por HTTP status
+
 ## Capas
 
 - [Patrón Router](router_pattern.md) — 5 endpoints CRUD por entidad
@@ -34,6 +38,8 @@ Patrones de diseño y técnicas usados en proyectos FastAPI con arquitectura Oni
 
 ## Persistencia
 
+- [Multi-tenant DB per tenant](multi_tenant_db_per_tenant.md) — ContextVar, middleware `X-Servin`, resolución de DB y `BaseMongoCollection` con cache por tenant
+- [Activación de un Servin](servin_activation.md) — Contrato EdDSA del Service Manager, CoreSettings, provisioning idempotente y `servin-status`
 - [Soft Delete](soft_delete.md) — isDeleted en todas las entidades
 - [Timestamps](timestamps.md) — createdAt/updatedAt como Unix ms
 - [Búsqueda por Texto](search_pattern.md) — searchPrefixes + $text index

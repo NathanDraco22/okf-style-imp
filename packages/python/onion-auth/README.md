@@ -48,6 +48,29 @@ app.include_router(
 - `POST /check-user` — Verifica el estado del usuario (`"active"`, `"unactive"`, `"deleted"`).
 - `GET /servin-status` — Opcional (`include_servin_status=True`), verifica el token firmado con EdDSA (`service_public_key.pem`).
 
+## Dos tokens EdDSA (licencia / activación)
+
+`TokenManager.super_token_verify` verifica **cualquier** JWT EdDSA con la
+pública del Service Manager. En el flujo de activación se usan dos tokens con
+propósitos distintos:
+
+| Token | Payload | `exp` | Uso |
+|---|---|---|---|
+| **id_token** | `{ sub, origin, exp }` | Obligatorio | Autoriza la llamada del Service Manager para un Servin concreto. |
+| **content_token** | `{ name, nickname, ownerName, isMultiBranch, isUsingExpirationDate, isActive, price, telegramChatId? }` | No tiene | Configuración/licencia firmada del tenant. |
+
+Reglas:
+
+- Ambos se firman con la **misma** privada y se verifican con la **misma**
+  pública (`SERVICE_PUBLIC_KEY_PATH` o `app/config/service_public_key.pem`).
+- El `content_token` no expira por diseño.
+- `id_token`: validar además `origin == "Service Manager"` y `sub` no vacío.
+- `content_token`: validar que `nickname` coincida con el header `X-Servin`.
+
+Ver el patrón completo:
+[Activación de un Servin](../../../backend/python_fastapi/patterns/servin_activation.md)
+y [Multi-tenant DB per tenant](../../../backend/python_fastapi/patterns/multi_tenant_db_per_tenant.md).
+
 ## API Keys (con `keyHash` SHA-256, `scopes` y `CounterManager`)
 
 ```python

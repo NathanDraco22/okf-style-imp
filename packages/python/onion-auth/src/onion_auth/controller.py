@@ -213,6 +213,14 @@ class AuthController:
                 detail="Token expired",
             )
 
+        current_tenant = self._current_tenant()
+        token_tenant = payload.get("tenant")
+        if token_tenant and current_tenant and token_tenant != current_tenant:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Token does not match current tenant",
+            )
+
         user = await self.users_repo.get_user_by_id(payload["userId"])
         if user is None or user.isDeleted:
             return CheckUserResponse(status="deleted")

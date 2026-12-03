@@ -10,7 +10,6 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import jwt
 from pydantic import BaseModel
-import pytest
 
 from onion_auth import (
     AuthController,
@@ -242,6 +241,17 @@ def test_auth_endpoints_with_counter_manager_ids(tmp_path: Path) -> None:
     )
     assert bad_tenant_res.status_code == 401
     current_tenant["value"] = "acme"
+
+    # Check user rechazado si el token pertenece a otro tenant
+    foreign_token = TokenManager.create_session_token(
+        user_id="0001",
+        username="alice",
+        role="admin",
+        tenant="other_tenant",
+        secret=secret,
+    )
+    bad_check = client.post("/check-user", json={"token": foreign_token})
+    assert bad_check.status_code == 401
 
     # Check user active / unactive / deleted
     assert (
