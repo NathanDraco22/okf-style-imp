@@ -58,4 +58,30 @@ class CoreSettingsRepositoryProtocol(Protocol):
     ) -> Sequence[CoreSettingRecordProtocol]: ...
 
 
+class ApiKeysDataSourceProtocol(Protocol):
+    """Contrato de persistencia para API Keys (almacenamiento por `keyHash`)."""
+
+    async def create_api_key(self, data: dict[str, Any]) -> dict[str, Any]: ...
+
+    async def get_all_api_keys(self) -> Sequence[dict[str, Any]]: ...
+
+    async def get_api_key_by_id(self, key_id: str) -> dict[str, Any] | None: ...
+
+    async def get_api_key_by_hash(
+        self, key_hash: str
+    ) -> dict[str, Any] | None: ...
+
+    async def update_last_used_at(
+        self, key_id: str, timestamp_ms: int
+    ) -> None: ...
+
+    async def toggle_api_key_status(
+        self, key_id: str, is_active: bool, updated_at: int
+    ) -> dict[str, Any] | None: ...
+
+    async def delete_api_key_by_id(
+        self, key_id: str, updated_at: int
+    ) -> dict[str, Any] | None: ...
+
+
 TenantResolver = Callable[[], str | None]

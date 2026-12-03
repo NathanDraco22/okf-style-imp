@@ -42,9 +42,11 @@ Patrones de diseño y técnicas usados en proyectos FastAPI con arquitectura Oni
 
 ## Infraestructura
 
+- [API Keys](api_keys.md) — Generación con prefijo, almacenamiento por hash SHA-256, scopes, expiración y dependencia FastAPI
 - [Singleton](singleton.md) — Singleton en DataSources y Collections
 - [Cableado de Dependencias](di_wiring.md) — DI manual por constructor
 - [Manejo de Excepciones](exception_handling.md) — Jerarquía de excepciones + handler global
+- [Telegram Service](telegram_service.md) — Envío asíncrono de alertas con httpx, fail-safe y separación AppNotifier → TelegramService
 
 ## CLI
 

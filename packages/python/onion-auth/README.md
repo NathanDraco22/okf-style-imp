@@ -47,3 +47,39 @@ app.include_router(
 - `POST /refresh-token` — Valida el refresh token y emite un nuevo par `token` / `refreshToken`.
 - `POST /check-user` — Verifica el estado del usuario (`"active"`, `"unactive"`, `"deleted"`).
 - `GET /servin-status` — Opcional (`include_servin_status=True`), verifica el token firmado con EdDSA (`service_public_key.pem`).
+
+## API Keys (con `keyHash` SHA-256, `scopes` y `CounterManager`)
+
+```python
+from fastapi import Depends
+from onion_auth import (
+    ApiKeysController,
+    create_api_key_dependency,
+    create_api_keys_router,
+)
+
+api_keys_controller = ApiKeysController(
+    data_source=ApiKeysDataSource(),
+    counter_manager=counter_manager,
+    key_prefix="srm",  # genera srm_live_...
+)
+
+# Administración de API Keys (protegida con tu dependencia de admin)
+app.include_router(
+    create_api_keys_router(
+        api_keys_controller,
+        prefix="/api/v1/api-keys",
+        dependencies=[Depends(require_admin_user)],
+    )
+)
+
+# Proteger endpoints externos por scope (X-API-KEY o Authorization: Api-Key ...)
+require_bi_read = create_api_key_dependency(
+    api_keys_controller,
+    required_scopes=["bi:read"],
+)
+
+@app.get("/api/v1/bi/summary", dependencies=[Depends(require_bi_read)])
+async def bi_summary():
+    return {"ok": True}
+```

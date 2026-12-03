@@ -1,3 +1,4 @@
+from .api_key_manager import ApiKeyManager
 from .password_hasher import SysPasswordHasher
 from .token_manager import (
     REFRESH_TOKEN_TTL_SEC,
@@ -6,6 +7,7 @@ from .token_manager import (
 )
 
 __all__ = [
+    "ApiKeyManager",
     "REFRESH_TOKEN_TTL_SEC",
     "SESSION_TOKEN_TTL_SEC",
     "SysPasswordHasher",
